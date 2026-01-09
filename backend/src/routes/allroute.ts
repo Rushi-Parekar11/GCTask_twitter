@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { createPost, getAllPosts, getUserByEmail, getUserTweets, login, signup } from '../controller/oprations'
+import { createPost, getAllPosts, getUserByEmail, getUserTweets, login, signup, updateProfileInfoByEmail } from '../controller/oprations'
 
 const router = Router()
 
@@ -11,6 +11,7 @@ router.get('/', getAllPosts)
 router.post('/', createPost)
 
 router.get('/profile' , getUserByEmail)
+router.put('/profile/editprofile' , updateProfileInfoByEmail)
 router.get('/user/tweets', getUserTweets)
 
 export {

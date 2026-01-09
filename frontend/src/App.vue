@@ -103,7 +103,7 @@
   <div class="text-sm font-semibold text-gray-900">
     {{ tweet.name }}
     <span class="text-gray-500 font-normal ml-1">
-      @{{ tweet.username }}
+      {{ tweet.username }}
     </span>
   </div>
 

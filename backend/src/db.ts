@@ -2,7 +2,8 @@ import { Pool } from "pg";
 
 const pool = new Pool({
   user: "postgres",
-  host: "postgres",   // 👈 Docker service name
+  // host: "postgres",   
+    host: "localhost",
   database: "twitter",
   password: "Rushidb@123",
   port: 5432,

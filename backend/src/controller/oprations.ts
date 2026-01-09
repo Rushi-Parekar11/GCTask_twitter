@@ -110,7 +110,7 @@ const getUserByEmail = async (req: Request, res: Response) => {
     const { email } = req.query
 
     const result = await pool.query(
-      'SELECT id, name, username, email FROM users WHERE email = $1',
+      'SELECT id, name, username, email,bio,created_at FROM users WHERE email = $1',
       [email]
     )
 
@@ -161,6 +161,38 @@ const getUserTweets = async (req: Request, res: Response) => {
   }
 }
 
+const updateProfileInfoByEmail = async (req: Request, res: Response) => {
+  try {
+    const { name, username, bio, email } = req.body
+    if (!name || !username || !bio || !email) {
+      return res.status(400).json({
+        message: 'All fields are required'
+      })
+    }
+
+    const result = await pool.query(      `
+      UPDATE users SET name = $1,username = $2,bio = $3 WHERE email = $4 RETURNING id, name, username, bio, email`,
+      [name, username, bio, email]
+    )
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: 'User not found'
+      })
+    }
+    res.status(200).json({
+      message: 'Profile updated successfully',
+      user: result.rows[0]
+    })
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({
+      message: 'Failed to update profile'
+    })
+  }
+}
+
+
 export{
-    getAllPosts,createPost,signup,login,getUserByEmail,getUserTweets
+    getAllPosts,createPost,signup,login,getUserByEmail,getUserTweets,updateProfileInfoByEmail
 }
